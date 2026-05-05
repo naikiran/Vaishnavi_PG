@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Room Sanctuary | Vaishnavi PG - Luxury Girls Hostel</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #fdf7f0 0%, #f9efe2 100%);
+        color: #1e1e2a;
+        overflow-x: hidden;
+      }
+
+      /* Luxury Variables - matching rooms page */
+      :root {
+        --gold: #c7a252;
+        --gold-light: #e4c580;
+        --gold-deep: #a67c2e;
+        --primary: #b85c3a;
+        --primary-dark: #8e3a1f;
+        --charcoal: #2c2c36;
+        --cream: #fdf8f0;
+        --shadow-lux: 0 30px 45px -20px rgba(0, 0, 0, 0.2);
+        --shadow-gold: 0 20px 35px -12px rgba(199, 162, 82, 0.25);
+        --transition-smooth: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .container {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+
+      /* Navbar - identical to rooms page */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255, 250, 242, 0.96);
+        backdrop-filter: blur(12px);
+        z-index: 1100;
+        padding: 1rem 0;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.03);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary), var(--gold));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .logo p {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        color: var(--gold-deep);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        font-weight: 500;
+        color: var(--charcoal);
+        transition: 0.3s;
+        position: relative;
+      }
+
+      .nav-links a:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -6px;
+        left: 0;
+        background: var(--gold);
+        transition: 0.3s;
+      }
+
+      .nav-links a:hover:after,
+      .nav-links a.active:after {
+        width: 100%;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .hamburger span {
+        width: 28px;
+        height: 2px;
+        background: var(--primary);
+        transition: 0.3s;
+      }
+
+      /* Page Header - matching rooms page */
+      .page-header {
+        padding: 8rem 0 2rem;
+        text-align: center;
+        background: radial-gradient(
+          circle at 30% 10%,
+          rgba(199, 162, 82, 0.08),
+          transparent
+        );
+      }
+
+      .page-header h1 {
+        font-size: 3.5rem;
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 700;
+      }
+
+      .page-header h1 span {
+        color: var(--gold);
+        border-bottom: 3px solid var(--gold);
+        padding-bottom: 5px;
+      }
+
+      .page-header p {
+        color: #5a5a6e;
+        margin-top: 1rem;
+        font-size: 1.1rem;
+      }
+
+      /* Main Detail Card - same premium card style as rooms page */
+      .detail-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem 0 4rem;
+      }
+
+      .detail-card {
+        max-width: 1200px;
+        width: 100%;
+        background: white;
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: var(--shadow-lux);
+        transition: var(--transition-smooth);
+        animation: fadeUp 0.6s ease forwards;
+      }
+
+      .detail-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 40px 55px -20px rgba(0, 0, 0, 0.25);
+      }
+
+      /* Badge styling */
+      .detail-badge {
+        position: absolute;
+        top: 25px;
+        right: 25px;
+        background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+        color: white;
+        padding: 8px 22px;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        z-index: 10;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Two column layout */
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+      }
+
+      /* Image section */
+      .detail-image {
+        position: relative;
+        height: 100%;
+        min-height: 450px;
+        overflow: hidden;
+      }
+
+      .detail-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+
+      .detail-card:hover .detail-image img {
+        transform: scale(1.03);
+      }
+
+      .image-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 120px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+      }
+
+      /* Content section */
+      .detail-content {
+        padding: 2.5rem;
+      }
+
+      .room-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        font-family: "Cormorant Garamond", serif;
+        color: var(--charcoal);
+        margin-bottom: 0.5rem;
+      }
+
+      .price-section {
+        margin: 1rem 0;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid rgba(199, 162, 82, 0.2);
+      }
+
+      .price {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      .price span {
+        font-size: 1rem;
+        font-weight: 400;
+        color: #888;
+      }
+
+      .tax-note {
+        font-size: 0.75rem;
+        color: #999;
+        margin-top: 0.25rem;
+      }
+
+      .description {
+        color: #4a4a5a;
+        line-height: 1.7;
+        margin: 1.2rem 0;
+      }
+
+      /* Features grid - matching card features style */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin: 1.5rem 0;
+        list-style: none;
+      }
+
+      .features-grid li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0.6rem 0;
+        font-size: 0.95rem;
+        color: #3a3a4a;
+        border-bottom: 1px solid rgba(199, 162, 82, 0.12);
+      }
+
+      .features-grid li i {
+        color: var(--gold);
+        width: 24px;
+        font-size: 1.1rem;
+      }
+
+      /* Amenities section */
+      .amenities-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.5rem 0 1rem;
+        color: var(--charcoal);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .amenities-title i {
+        color: var(--gold);
+      }
+
+      .amenities-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 1.5rem;
+      }
+
+      .amenity-tag {
+        background: rgba(199, 162, 82, 0.12);
+        padding: 8px 18px;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--primary-dark);
+      }
+
+      .amenity-tag i {
+        margin-right: 6px;
+        color: var(--gold);
+      }
+
+      /* Button group */
+      .button-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary-lux {
+        flex: 1;
+        text-align: center;
+        background: linear-gradient(95deg, var(--primary), var(--gold-deep));
+        color: white;
+        padding: 14px 28px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-block;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-primary-lux:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(184, 92, 58, 0.3);
+      }
+
+      .btn-outline-lux {
+        flex: 1;
+        text-align: center;
+        background: transparent;
+        border: 2px solid var(--gold);
+        color: var(--primary-dark);
+        padding: 12px 28px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: inline-block;
+      }
+
+      .btn-outline-lux:hover {
+        background: var(--gold);
+        color: white;
+      }
+
+      /* Rules section */
+      .rules-section {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background: #fefaf5;
+        border-radius: 24px;
+        border-left: 4px solid var(--gold);
+      }
+
+      .rules-section h4 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 1rem;
+        color: var(--charcoal);
+      }
+
+      .rules-section p {
+        font-size: 0.85rem;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* Similar Rooms Carousel */
+      .similar-section {
+        padding: 3rem 0 5rem;
+        background: rgba(199, 162, 82, 0.03);
+      }
+
+      .similar-title {
+        text-align: center;
+        font-size: 2rem;
+        font-family: "Cormorant Garamond", serif;
+        margin-bottom: 2rem;
+      }
+
+      .similar-title span {
+        color: var(--gold);
+      }
+
+      .similar-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .similar-card {
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        transition: var(--transition-smooth);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .similar-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-gold);
+      }
+
+      .similar-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .similar-card-content {
+        padding: 1.2rem;
+      }
+
+      .similar-card-content h4 {
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .similar-card-content .similar-price {
+        color: var(--primary);
+        font-weight: 700;
+        margin-top: 0.5rem;
+      }
+
+      footer {
+        background: #1e1e2a;
+        color: #aaa;
+        text-align: center;
+        padding: 2rem;
+        margin-top: 0;
+      }
+
+      /* Animation */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .detail-grid {
+          grid-template-columns: 1fr;
+        }
+        .detail-image {
+          min-height: 350px;
+        }
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+        .container {
+          padding: 0 20px;
+        }
+        .page-header h1 {
+          font-size: 2.5rem;
+        }
+        .button-group {
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 850px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+      }
+
+      /* Back to top button */
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--gold);
+        text-decoration: none;
+        margin-bottom: 1rem;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      .back-link:hover {
+        gap: 12px;
+        color: var(--primary);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <h2>Vaishnavi<span> PG</span></h2>
+          <p>LUXURY WOMEN'S RESIDENCE</p>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html" class="active">Rooms</a></li>
+          <li><a href="index.html#facilities">Facilities</a></li>
+          <li><a href="index.html#gallery">Gallery</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+
+    <section class="page-header">
+      <div class="container">
+        <a href="rooms.html" class="back-link"
+          ><i class="fas fa-arrow-left"></i> Back to All Rooms</a
+        >
+        <h1>Room <span>Sanctuary</span></h1>
+        <p id="pageSubtitle">Experience the pinnacle of luxury living</p>
+      </div>
+    </section>
+
+    <div class="detail-wrapper">
+      <div class="container" style="padding: 0">
+        <div class="detail-card" id="detailCard">
+          <!-- Dynamic content will be injected here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Similar Rooms Section -->
+    <section class="similar-section">
+      <div class="container">
+        <h2 class="similar-title">You Might Also <span>Like</span></h2>
+        <div class="similar-grid" id="similarRoomsGrid"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>
+          <i class="fas fa-phone-alt"></i> +91 93286 96070 &nbsp;|&nbsp;
+          <i class="fas fa-map-marker-alt"></i> Sector 25, Gandhinagar
+          &nbsp;|&nbsp; <i class="fas fa-shield-alt"></i> 24/7 Safe & Secure
+        </p>
+        <p style="margin-top: 1rem; font-size: 0.8rem">
+          © 2025 Vaishnavi PG — Where Luxury Meets Comfort
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Room data - matches rooms page perfectly
+      const roomData = {
+        single: {
+          id: "single",
+          name: "Maharaja Single Suite",
+          badge: "⭐ MOST LUXURIOUS",
+          price: "₹12,000",
+          priceNote: "/month",
+          taxNote: "*Exclusive of taxes | Security deposit applicable",
+          img: "https://images.unsplash.com/photo-1616401784845-180882ba9ba8?w=800",
+          description:
+            'Experience regal living in our most premium offering. This spacious private suite features a king-size ortho mattress, 43" Smart TV, mini fridge, and an attached luxury bathroom with geyser. The private balcony offers serene views, making it perfect for working professionals who value privacy and elegance.',
+          features: [
+            { icon: "fas fa-crown", text: "Private Balcony with Garden View" },
+            { icon: "fas fa-tv", text: '43" Smart LED TV + Streaming Apps' },
+            { icon: "fas fa-bath", text: "Attached Luxury Bathroom + Geyser" },
+            { icon: "fas fa-wifi", text: "200 Mbps Dedicated Fiber WiFi" },
+            { icon: "fas fa-wind", text: "Split AC + Ceiling Fan" },
+            { icon: "fas fa-tshirt", text: "Free Laundry (2x/week)" },
+            { icon: "fas fa-dumbbell", text: "Complimentary Gym Access" },
+            { icon: "fas fa-coffee", text: "In-Room Tea/Coffee Maker" },
+          ],
+          amenities: [
+            "Breakfast Included",
+            "Dinner Included",
+            "Daily Housekeeping",
+            "Power Backup",
+            "RO Water",
+            "Study Desk",
+            "Large Wardrobe",
+            "Shoe Rack",
+          ],
+          rules:
+            "✅ Guest entry allowed 8AM - 8PM with valid ID • ✅ In-time 10:30 PM (flexible with prior notice) • ✅ No smoking/alcohol • ✅ Female caretaker 24x7",
+          ctaLink: "index.html#contact",
+        },
+        "2sharing": {
+          id: "2sharing",
+          name: "Premium Twin Elegance",
+          badge: "🔥 MOST POPULAR",
+          price: "₹7,500",
+          priceNote: "/person/month",
+          taxNote: "*Exclusive of taxes | Twin sharing basis",
+          img: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800",
+          description:
+            "Perfect for friends or colleagues, this beautifully designed twin-sharing room offers two premium ortho beds, individual study tables, and generous wardrobe space. The room is spacious, well-ventilated, and comes with a shared attached bathroom. Ideal for students and working professionals seeking comfort at great value.",
+          features: [
+            { icon: "fas fa-bed", text: "2 Orthopedic Memory Foam Beds" },
+            { icon: "fas fa-laptop", text: "Individual Study Workstations" },
+            { icon: "fas fa-wind", text: "Split AC + Individual Fan" },
+            { icon: "fas fa-tshirt", text: "2 Large Wardrobes + Shoe Rack" },
+            { icon: "fas fa-wifi", text: "High-Speed WiFi (100 Mbps)" },
+            { icon: "fas fa-bath", text: "Attached Bathroom (shared)" },
+            { icon: "fas fa-moon", text: "Blackout Curtains" },
+            { icon: "fas fa-plug", text: "Individual Power Sockets" },
+          ],
+          amenities: [
+            "Breakfast + Dinner",
+            "Weekly Cleaning",
+            "RO + Cooler",
+            "Study Lamp",
+            "Lounge Access",
+            "CCTV Security",
+          ],
+          rules:
+            "✅ Guest policy: Day visits allowed • ✅ Quiet hours 10PM - 7AM • ✅ No outside food restrictions • ✅ 24/7 support staff",
+          ctaLink: "index.html#contact",
+        },
+        "3sharing": {
+          id: "3sharing",
+          name: "Comfort Trio Haven",
+          badge: "💰 BEST VALUE",
+          price: "₹6,000",
+          priceNote: "/person/month",
+          taxNote: "*All inclusive | Triple sharing basis",
+          img: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800",
+          description:
+            "Our most economical yet comfortable option. The triple-sharing room features modern triple bunks with privacy curtains, personal lockers, and individual reading lights. Shared attached bathroom with geyser. Perfect for students looking for a safe, clean, and vibrant community living experience.",
+          features: [
+            { icon: "fas fa-bed", text: "Premium Triple Bunks with Curtains" },
+            { icon: "fas fa-lock", text: "Personal Digital Locker" },
+            { icon: "fas fa-book", text: "Individual Reading Lights" },
+            { icon: "fas fa-wifi", text: "Unlimited WiFi Access" },
+            { icon: "fas fa-users", text: "Shared Lounge & TV Area" },
+            { icon: "fas fa-broom", text: "Weekly Deep Cleaning" },
+            {
+              icon: "fas fa-thermometer-half",
+              text: "AC + Cooler (as per season)",
+            },
+            { icon: "fas fa-charging-station", text: "Charging Ports Per Bed" },
+          ],
+          amenities: [
+            "2-Time Meals",
+            "RO Drinking Water",
+            "Common Fridge",
+            "Study Area",
+            "Power Backup",
+            "Laundry Service (paid)",
+          ],
+          rules:
+            "✅ Student-friendly • ✅ In-time 10PM (relaxed on weekends) • ✅ Visitor registration required • ✅ Friendly community events",
+          ctaLink: "index.html#contact",
+        },
+      };
+
+      // Get room from URL parameter
+      const urlParams = new URLSearchParams(window.location.search);
+      const roomId = urlParams.get("room");
+      const room = roomData[roomId] || roomData["2sharing"];
+
+      // Build features HTML
+      let featuresHtml = "";
+      room.features.forEach((f) => {
+        featuresHtml += `<li><i class="${f.icon}"></i> ${f.text}</li>`;
+      });
+
+      // Build amenities HTML
+      let amenitiesHtml = "";
+      room.amenities.forEach((a) => {
+        amenitiesHtml += `<span class="amenity-tag"><i class="fas fa-check-circle"></i> ${a}</span>`;
+      });
+
+      // Build the main detail card
+      const detailCardHtml = `
+    <div class="detail-image" style="position: relative;">
+      <div class="detail-badge">${room.badge}</div>
+      <img src="${room.img}" alt="${room.name}">
+      <div class="image-overlay"></div>
+    </div>
+    <div class="detail-content">
+      <div class="price-section">
+        <span class="price">${room.price} <span>${room.priceNote}</span></span>
+        <div class="tax-note">${room.taxNote}</div>
+      </div>
+      <h3 class="room-title">${room.name}</h3>
+      <p class="description">${room.description}</p>
+      
+      <div class="amenities-title">
+        <i class="fas fa-gem"></i> Premium Inclusions
+      </div>
+      <ul class="features-grid">
+        ${featuresHtml}
+      </ul>
+      
+      <div class="amenities-title">
+        <i class="fas fa-concierge-bell"></i> Complimentary Amenities
+      </div>
+      <div class="amenities-tags">
+        ${amenitiesHtml}
+      </div>
+      
+      <div class="rules-section">
+        <h4><i class="fas fa-shield-alt" style="color: var(--gold);"></i> House Rules & Safety</h4>
+        <p>${room.rules}</p>
+      </div>
+      
+      <div class="button-group">
+        <a href="${room.ctaLink}" class="btn-primary-lux"><i class="fas fa-calendar-check"></i> Book This Room Now</a>
+        <a href="tel:+919328696070" class="btn-outline-lux"><i class="fab fa-whatsapp"></i> WhatsApp Inquiry</a>
+      </div>
+    </div>
+  `;
+
+      document.getElementById("detailCard").innerHTML = detailCardHtml;
+      document.getElementById("pageSubtitle").innerHTML =
+        room.name + " — Where elegance meets everyday comfort";
+
+      // Similar rooms (exclude current room)
+      const similarGrid = document.getElementById("similarRoomsGrid");
+      const otherRooms = Object.values(roomData).filter(
+        (r) => r.id !== room.id,
+      );
+
+      let similarHtml = "";
+      otherRooms.forEach((roomItem) => {
+        similarHtml += `
+      <a href="room-details.html?room=${roomItem.id}" class="similar-card">
+        <img src="${roomItem.img}" alt="${roomItem.name}">
+        <div class="similar-card-content">
+          <h4>${roomItem.name}</h4>
+          <div class="similar-price">${roomItem.price} <span style="font-size:0.75rem;">${roomItem.priceNote}</span></div>
+          <p style="font-size:0.8rem; color:#666; margin-top:0.5rem;">${roomItem.badge}</p>
+        </div>
+      </a>
+    `;
+      });
+
+      similarGrid.innerHTML = similarHtml;
+
+      // Mobile menu toggle
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("navLinks");
+
+      hamburger?.addEventListener("click", () => {
+        if (navLinks.style.display === "flex") {
+          navLinks.style.display = "none";
+        } else {
+          navLinks.style.display = "flex";
+          navLinks.style.flexDirection = "column";
+          navLinks.style.position = "absolute";
+          navLinks.style.top = "70px";
+          navLinks.style.left = "0";
+          navLinks.style.right = "0";
+          navLinks.style.backgroundColor = "white";
+          navLinks.style.padding = "2rem";
+          navLinks.style.gap = "1.5rem";
+          navLinks.style.boxShadow = "0 20px 30px rgba(0,0,0,0.1)";
+          navLinks.style.zIndex = "999";
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 850) {
+          navLinks.style.display = "flex";
+          navLinks.style.flexDirection = "row";
+          navLinks.style.position = "relative";
+          navLinks.style.top = "auto";
+          navLinks.style.padding = "0";
+          navLinks.style.boxShadow = "none";
+        } else {
+          if (!navLinks.style.display || navLinks.style.display === "flex") {
+            if (window.innerWidth <= 850) {
+              navLinks.style.display = "none";
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes"
+    />
+    <title>Vaishnavi PG | Luxury Girls Hostel Gandhinagar</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #fdf7f0 0%, #f9efe2 100%);
+        color: #1e1e2a;
+        overflow-x: hidden;
+        width: 100%;
+        position: relative;
+      }
+
+      /* Luxury Variables */
+      :root {
+        --gold: #c7a252;
+        --gold-light: #e4c580;
+        --gold-deep: #a67c2e;
+        --primary: #b85c3a;
+        --primary-dark: #8e3a1f;
+        --charcoal: #2c2c36;
+        --cream: #fdf8f0;
+        --shadow-lux: 0 30px 45px -20px rgba(0, 0, 0, 0.2);
+        --shadow-gold: 0 20px 35px -12px rgba(199, 162, 82, 0.25);
+        --transition-smooth: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .container {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 24px;
+        width: 100%;
+      }
+
+      /* Navbar */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255, 250, 242, 0.98);
+        backdrop-filter: blur(12px);
+        z-index: 1100;
+        padding: 1rem 0;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.03);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+      }
+
+      .logo h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary), var(--gold));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .logo p {
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+        color: var(--gold-deep);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        font-weight: 500;
+        color: var(--charcoal);
+        transition: 0.3s;
+        position: relative;
+      }
+
+      .nav-links a:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -6px;
+        left: 0;
+        background: var(--gold);
+        transition: 0.3s;
+      }
+
+      .nav-links a:hover:after,
+      .nav-links a.active:after {
+        width: 100%;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .hamburger span {
+        width: 28px;
+        height: 2px;
+        background: var(--primary);
+        transition: 0.3s;
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        padding: 7rem 0 3rem;
+        background: radial-gradient(
+          circle at 80% 20%,
+          rgba(199, 162, 82, 0.08),
+          transparent
+        );
+        width: 100%;
+      }
+
+      .hero-content {
+        text-align: center;
+        width: 100%;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .hero h1 span {
+        color: var(--gold);
+        border-bottom: 3px solid var(--gold);
+        display: inline-block;
+        padding-bottom: 5px;
+      }
+
+      .hero-subtitle {
+        font-size: 1.1rem;
+        color: #5a5a6e;
+        margin: 1rem 0;
+      }
+
+      .hero-buttons {
+        margin: 2rem 0;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        display: inline-block;
+        padding: 12px 32px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: var(--transition-smooth);
+        margin: 8px 10px;
+        text-decoration: none;
+      }
+
+      .btn-primary {
+        background: linear-gradient(95deg, var(--primary), var(--gold-deep));
+        color: white;
+        box-shadow: 0 10px 18px rgba(184, 92, 58, 0.2);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 25px -8px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-secondary {
+        border: 2px solid var(--gold);
+        color: var(--primary-dark);
+        background: white;
+      }
+
+      .btn-secondary:hover {
+        background: var(--gold);
+        color: white;
+        transform: translateY(-3px);
+      }
+
+      /* Highlights Strip */
+      .highlights-strip {
+        background: white;
+        padding: 1.5rem 0;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+        width: 100%;
+      }
+
+      .highlights-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+
+      .highlight-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+
+      .highlight-item i {
+        font-size: 1.5rem;
+        color: var(--gold);
+      }
+
+      /* Section Title */
+      .section-title {
+        text-align: center;
+        font-size: 2.2rem;
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 700;
+        margin: 2.5rem 0 0.5rem;
+      }
+
+      .section-title span {
+        color: var(--gold);
+        border-bottom: 3px solid var(--gold);
+        padding-bottom: 5px;
+      }
+
+      .section-subtitle {
+        text-align: center;
+        color: #5a5a6e;
+        margin-bottom: 2rem;
+        font-size: 0.95rem;
+      }
+
+      /* About Section */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        align-items: center;
+        margin: 2rem 0;
+      }
+
+      .about-text p {
+        color: #4a4a5a;
+        line-height: 1.7;
+        margin: 1rem 0;
+      }
+
+      .about-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 1.5rem;
+      }
+
+      .about-features span {
+        background: rgba(199, 162, 82, 0.12);
+        padding: 6px 16px;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      .about-image img {
+        width: 100%;
+        border-radius: 32px;
+        box-shadow: var(--shadow-lux);
+        transition: var(--transition-smooth);
+      }
+
+      .about-image img:hover {
+        transform: scale(1.02);
+      }
+
+      /* Price Cards */
+      .price-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.8rem;
+        margin: 2rem 0;
+        width: 100%;
+      }
+
+      .price-card {
+        background: white;
+        border-radius: 28px;
+        padding: 1.8rem;
+        transition: var(--transition-smooth);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+        position: relative;
+      }
+
+      .price-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-lux);
+      }
+
+      .price-card.featured {
+        border-top: 4px solid var(--gold);
+        background: linear-gradient(135deg, #ffffff, #fffbf5);
+      }
+
+      .card-badge-sm {
+        position: absolute;
+        top: -12px;
+        left: 20px;
+        background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+        color: white;
+        padding: 4px 16px;
+        border-radius: 40px;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      .price-card h3 {
+        font-size: 1.5rem;
+        font-family: "Cormorant Garamond", serif;
+        margin: 0.5rem 0;
+      }
+
+      .price-value {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--primary);
+        margin: 0.5rem 0;
+      }
+
+      .price-value span {
+        font-size: 0.85rem;
+        font-weight: 400;
+        color: #888;
+      }
+
+      .price-card ul {
+        list-style: none;
+        margin: 1rem 0;
+      }
+
+      .price-card li {
+        padding: 0.4rem 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.85rem;
+      }
+
+      .price-card li i {
+        color: var(--gold);
+        width: 20px;
+      }
+
+      .btn-card {
+        display: block;
+        text-align: center;
+        background: linear-gradient(95deg, var(--primary), var(--gold-deep));
+        color: white;
+        padding: 10px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 1rem;
+        transition: 0.3s;
+      }
+
+      .btn-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(184, 92, 58, 0.3);
+      }
+
+      /* Facilities Grid */
+      .facilities-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+      }
+
+      .facility-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 24px;
+        text-align: center;
+        transition: var(--transition-smooth);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+      }
+
+      .facility-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-gold);
+      }
+
+      .facility-card i {
+        font-size: 2.2rem;
+        color: var(--gold);
+        margin-bottom: 0.8rem;
+      }
+
+      .facility-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.4rem;
+      }
+
+      .facility-card p {
+        font-size: 0.8rem;
+        color: #666;
+      }
+
+      /* Gallery Grid */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.2rem;
+        margin: 2rem 0;
+      }
+
+      .gallery-grid a {
+        overflow: hidden;
+        border-radius: 24px;
+        display: block;
+      }
+
+      .gallery-grid img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+        border-radius: 24px;
+      }
+
+      .gallery-grid img:hover {
+        transform: scale(1.05);
+      }
+
+      /* Reviews Section - FIXED */
+      .reviews-section {
+        margin: 3rem 0;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      .swiper {
+        width: 100%;
+        padding: 1rem 0.5rem 2rem !important;
+        overflow: visible !important;
+      }
+
+      .swiper-wrapper {
+        display: flex;
+        align-items: stretch;
+      }
+
+      .swiper-slide {
+        height: auto !important;
+        display: flex !important;
+      }
+
+      .review-card {
+        background: white;
+        border-radius: 28px;
+        padding: 1.8rem;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .stars {
+        color: var(--gold);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+      }
+
+      .review-card p {
+        font-style: italic;
+        color: #4a4a5a;
+        line-height: 1.6;
+        font-size: 0.9rem;
+      }
+
+      .review-card h4 {
+        margin-top: 1.2rem;
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      .swiper-pagination {
+        position: relative;
+        margin-top: 1rem;
+        bottom: auto !important;
+      }
+
+      .swiper-pagination-bullet-active {
+        background: var(--gold) !important;
+      }
+
+      /* Contact Section */
+      .contact-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        background: white;
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: var(--shadow-lux);
+        margin: 2rem 0;
+      }
+
+      .contact-info {
+        padding: 2rem;
+        background: linear-gradient(135deg, #fefaf5, #fff8f0);
+      }
+
+      .contact-info h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+      }
+
+      .info-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 1.2rem 0;
+      }
+
+      .info-item i {
+        font-size: 1.3rem;
+        color: var(--gold);
+        width: 35px;
+      }
+
+      .map {
+        margin-top: 1rem;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+
+      .contact-form {
+        padding: 2rem;
+      }
+
+      .contact-form input,
+      .contact-form select,
+      .contact-form textarea {
+        width: 100%;
+        padding: 12px 16px;
+        margin: 8px 0;
+        border-radius: 50px;
+        border: 1px solid #e2d4c2;
+        background: #fefaf5;
+        font-family: "Inter", sans-serif;
+      }
+
+      .contact-form textarea {
+        border-radius: 20px;
+        resize: vertical;
+      }
+
+      .form-message {
+        margin-top: 1rem;
+        color: var(--gold-deep);
+        font-weight: 500;
+        font-size: 0.85rem;
+      }
+
+      footer {
+        background: #1e1e2a;
+        color: #aaa;
+        text-align: center;
+        padding: 2rem;
+        margin-top: 2rem;
+        width: 100%;
+      }
+
+      footer p {
+        font-size: 0.85rem;
+      }
+
+      /* Animations */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive - PERFECT FOR ALL SCREENS */
+      @media (max-width: 950px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .nav-links.show {
+          display: flex !important;
+          flex-direction: column;
+          position: absolute;
+          top: 70px;
+          left: 0;
+          right: 0;
+          background: white;
+          padding: 1.5rem;
+          gap: 1rem;
+          box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+          text-align: center;
+        }
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+        .hero-subtitle {
+          font-size: 0.9rem;
+        }
+        .btn-primary,
+        .btn-secondary {
+          padding: 10px 24px;
+          font-size: 0.85rem;
+        }
+      }
+
+      @media (max-width: 850px) {
+        .about-grid,
+        .contact-wrapper {
+          grid-template-columns: 1fr;
+        }
+        .container {
+          padding: 0 20px;
+        }
+        .section-title {
+          font-size: 1.8rem;
+        }
+        .highlights-grid {
+          gap: 1rem;
+        }
+        .highlight-item {
+          font-size: 0.75rem;
+        }
+        .highlight-item i {
+          font-size: 1.2rem;
+        }
+      }
+
+      @media (max-width: 550px) {
+        .hero {
+          padding: 6rem 0 2rem;
+          min-height: 70vh;
+        }
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+        .price-cards {
+          grid-template-columns: 1fr;
+        }
+        .facilities-grid {
+          grid-template-columns: 1fr;
+        }
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+        .gallery-grid img {
+          height: 200px;
+        }
+        .review-card {
+          padding: 1.2rem;
+        }
+        .contact-info,
+        .contact-form {
+          padding: 1.5rem;
+        }
+      }
+
+      /* Fix horizontal scroll - ensures nothing overflows */
+      img,
+      iframe,
+      .container,
+      .navbar,
+      footer,
+      .hero,
+      .highlights-strip {
+        max-width: 100%;
+      }
+
+      body {
+        overflow-x: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <h2>Vaishnavi<span> PG</span></h2>
+          <p>LUXURY WOMEN'S RESIDENCE</p>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-content">
+        <h1>Live <span>Royal</span>,<br />Feel at Home</h1>
+        <p class="hero-subtitle">
+          Vaishnavi PG — Where Elegance Meets Comfort in Sector 25, Gandhinagar
+        </p>
+        <div class="hero-buttons">
+          <a href="rooms.html" class="btn-primary">Explore Luxury Rooms →</a>
+          <a href="#contact" class="btn-secondary">Book a Tour</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Strip -->
+    <section class="highlights-strip">
+      <div class="container">
+        <div class="highlights-grid">
+          <div class="highlight-item">
+            <i class="fas fa-female"></i><span>Girls Only</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fas fa-shield-alt"></i><span>24/7 Security</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fas fa-utensils"></i><span>Home-style Meals</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fas fa-wifi"></i><span>200 Mbps WiFi</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fas fa-broom"></i><span>Daily Cleaning</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 class="section-title" style="text-align: left; margin-top: 0">
+            Your <span>Sanctuary</span> in Gandhinagar
+          </h2>
+          <p>
+            Designed for modern women who seek safety, style, and community.
+            Vaishnavi PG offers fully furnished luxury accommodations with 24/7
+            CCTV surveillance, homemade nutritious meals, and a supportive
+            environment for students and working professionals.
+          </p>
+          <div class="about-features">
+            <span
+              ><i class="fas fa-check-circle"></i> 5000+ sq.ft property</span
+            >
+            <span><i class="fas fa-check-circle"></i> Power backup</span>
+            <span><i class="fas fa-check-circle"></i> RO water</span>
+            <span><i class="fas fa-check-circle"></i> Female caretaker</span>
+          </div>
+        </div>
+        <div class="about-image">
+          <img
+            src="https://images.unsplash.com/photo-1581092162384-898d9a9d1f6e?w=600"
+            alt="Luxury PG Common Area"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Preview Section -->
+    <section class="container">
+      <h2 class="section-title">Our <span>Signature Rooms</span></h2>
+      <p class="section-subtitle">
+        Choose your perfect sanctuary — luxury at every price point
+      </p>
+      <div class="price-cards">
+        <div class="price-card">
+          <div class="card-badge-sm">🔥 POPULAR</div>
+          <h3>Premium Twin</h3>
+          <div class="price-value">₹7,500 <span>/month</span></div>
+          <ul>
+            <li><i class="fas fa-bed"></i> Orthopedic beds</li>
+            <li><i class="fas fa-laptop"></i> Individual study desks</li>
+            <li><i class="fas fa-wind"></i> Split AC</li>
+            <li><i class="fas fa-wifi"></i> High-speed WiFi</li>
+          </ul>
+          <a href="rooms.html" class="btn-card">View Details →</a>
+        </div>
+        <div class="price-card featured">
+          <div class="card-badge-sm">⭐ MOST LUXURIOUS</div>
+          <h3>Maharaja Single</h3>
+          <div class="price-value">₹12,000 <span>/month</span></div>
+          <ul>
+            <li><i class="fas fa-crown"></i> Private balcony</li>
+            <li><i class="fas fa-tv"></i> 43" Smart TV</li>
+            <li><i class="fas fa-bath"></i> Attached bathroom</li>
+            <li><i class="fas fa-tshirt"></i> Free laundry</li>
+          </ul>
+          <a href="rooms.html" class="btn-card">View Details →</a>
+        </div>
+        <div class="price-card">
+          <div class="card-badge-sm">💰 BEST VALUE</div>
+          <h3>Comfort Trio</h3>
+          <div class="price-value">₹6,000 <span>/month</span></div>
+          <ul>
+            <li><i class="fas fa-bed"></i> Premium bunks</li>
+            <li><i class="fas fa-lock"></i> Personal locker</li>
+            <li><i class="fas fa-users"></i> Shared lounge</li>
+            <li><i class="fas fa-broom"></i> Weekly cleaning</li>
+          </ul>
+          <a href="rooms.html" class="btn-card">View Details →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="container">
+      <h2 class="section-title">World-Class <span>Facilities</span></h2>
+      <p class="section-subtitle">
+        Everything you need for a comfortable, worry-free stay
+      </p>
+      <div class="facilities-grid">
+        <div class="facility-card">
+          <i class="fas fa-video"></i>
+          <h3>CCTV Surveillance</h3>
+          <p>24x7 cameras with female security guard</p>
+        </div>
+        <div class="facility-card">
+          <i class="fas fa-utensils"></i>
+          <h3>Home-style Kitchen</h3>
+          <p>Fresh breakfast & dinner, pure vegetarian</p>
+        </div>
+        <div class="facility-card">
+          <i class="fas fa-hand-sparkles"></i>
+          <h3>Daily Housekeeping</h3>
+          <p>Room cleaning & laundry service available</p>
+        </div>
+        <div class="facility-card">
+          <i class="fas fa-car"></i>
+          <h3>Power Backup</h3>
+          <p>Inverter + Generator for zero downtime</p>
+        </div>
+        <div class="facility-card">
+          <i class="fas fa-clock"></i>
+          <h3>Flexible Timing</h3>
+          <p>Reasonable in-time with prior intimation</p>
+        </div>
+        <div class="facility-card">
+          <i class="fas fa-heartbeat"></i>
+          <h3>Medical Support</h3>
+          <p>First aid & doctor on call</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="container">
+      <h2 class="section-title">Insta<span>worthy</span> Spaces</h2>
+      <p class="section-subtitle">A glimpse into life at Vaishnavi PG</p>
+      <div class="gallery-grid">
+        <a
+          href="https://images.unsplash.com/photo-1616401784845-180882ba9ba8?w=800"
+          data-lightbox="gallery"
+          ><img
+            src="https://images.unsplash.com/photo-1616401784845-180882ba9ba8?w=500"
+            alt="Luxury Room"
+        /></a>
+        <a
+          href="https://images.unsplash.com/photo-1554995207-c18c203602cb?w=800"
+          data-lightbox="gallery"
+          ><img
+            src="https://images.unsplash.com/photo-1554995207-c18c203602cb?w=500"
+            alt="Common Lounge"
+        /></a>
+        <a
+          href="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=800"
+          data-lightbox="gallery"
+          ><img
+            src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=500"
+            alt="Dining Area"
+        /></a>
+        <a
+          href="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800"
+          data-lightbox="gallery"
+          ><img
+            src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=500"
+            alt="Reception"
+        /></a>
+      </div>
+    </section>
+
+    <!-- Reviews Section - PERFECT SLIDER -->
+    <section class="container reviews-section">
+      <h2 class="section-title">Loved by <span>Residents</span></h2>
+      <p class="section-subtitle">
+        What our girls say about their home away from home
+      </p>
+      <div class="swiper review-swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="review-card">
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>
+                "The rooms are absolutely gorgeous! Feels like a 5-star hotel.
+                The staff is very caring and security is top-notch. Best
+                decision ever!"
+              </p>
+              <h4>- Priya Sharma</h4>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="review-card">
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>
+                "Best decision I made moving here. The food is homely, WiFi is
+                super fast, and the community is amazing! Highly recommend
+                Vaishnavi PG."
+              </p>
+              <h4>- Neha Verma</h4>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="review-card">
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star-half-alt"></i>
+              </div>
+              <p>
+                "Very safe and well-maintained. The single room with attached
+                bath is perfect for working professionals. Management is very
+                responsive."
+              </p>
+              <h4>- Anjali Mehta</h4>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="review-card">
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>
+                "Location is perfect — close to GIFT City. The ambiance is
+                luxurious and peaceful. I feel completely safe here. Thank you
+                team!"
+              </p>
+              <h4>- Sneha Patel</h4>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container">
+      <h2 class="section-title">Reserve Your <span>Stay</span></h2>
+      <p class="section-subtitle">
+        Book a visit or send us your inquiry — we're here to help
+      </p>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>
+            <i class="fas fa-map-marker-alt" style="color: var(--gold)"></i>
+            Visit Us
+          </h3>
+          <div class="info-item">
+            <i class="fas fa-location-dot"></i>
+            <div>
+              <strong>Vaishnavi PG</strong><br />Sector 25, Gandhinagar, Gujarat
+              - 382025
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-phone-alt"></i>
+            <div>
+              <strong>Phone / WhatsApp</strong><br /><a
+                href="tel:+919328696070"
+                style="color: var(--primary); text-decoration: none"
+                >+91 93286 96070</a
+              >
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <div><strong>Email</strong><br />stay@vaishnavipg.com</div>
+          </div>
+          <div class="map">
+            <iframe
+              src="https://maps.google.com/maps?q=Sector%2025%20Gandhinagar&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="200"
+              style="border: 0; border-radius: 20px"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+        <form id="bookingForm" class="contact-form">
+          <input type="text" id="name" placeholder="Full Name" required />
+          <input type="email" id="email" placeholder="Email Address" />
+          <input type="tel" id="mobile" placeholder="Mobile Number" required />
+          <select id="roomType">
+            <option value="">Select Room Type</option>
+            <option>Maharaja Single Suite</option>
+            <option>Premium Twin Sharing</option>
+            <option>Comfort Triple Sharing</option>
+          </select>
+          <textarea
+            rows="3"
+            placeholder="Move-in date or special request..."
+          ></textarea>
+          <button
+            type="submit"
+            class="btn-primary"
+            style="width: 100%; border: none; cursor: pointer"
+          >
+            Send Enquiry <i class="fas fa-paper-plane"></i>
+          </button>
+          <p id="formMessage" class="form-message"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>
+          <i class="fas fa-phone-alt"></i> +91 93286 96070 &nbsp;|&nbsp;
+          <i class="fas fa-map-marker-alt"></i> Sector 25, Gandhinagar
+          &nbsp;|&nbsp; <i class="fas fa-shield-alt"></i> 24/7 Safe & Secure
+        </p>
+        <p style="margin-top: 0.8rem; font-size: 0.75rem">
+          © 2025 Vaishnavi PG — Where Luxury Meets Comfort | Women's Only Hostel
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    <script>
+      // Mobile menu toggle
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("navLinks");
+
+      hamburger?.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 950) {
+          navLinks.classList.remove("show");
+          navLinks.style.display = "";
+        } else {
+          if (!navLinks.classList.contains("show")) {
+            navLinks.style.display = "";
+          }
+        }
+      });
+
+      // Form submission
+      const form = document.getElementById("bookingForm");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("name")?.value;
+          const mobile = document.getElementById("mobile")?.value;
+          const msgDiv = document.getElementById("formMessage");
+          if (name && mobile && mobile.length >= 10) {
+            msgDiv.innerHTML = `✨ Thank you ${name}! Our manager will contact you on ${mobile} within 2 hours. ✨`;
+            msgDiv.style.color = "#A67C2E";
+            form.reset();
+          } else {
+            msgDiv.innerHTML =
+              "❌ Please enter a valid 10-digit mobile number.";
+            msgDiv.style.color = "#B85C3A";
+          }
+        });
+      }
+
+      // Initialize Swiper for reviews - PERFECT CONFIGURATION
+      const swiper = new Swiper(".review-swiper", {
+        loop: true,
+        autoplay: { delay: 4000, disableOnInteraction: false },
+        pagination: { el: ".swiper-pagination", clickable: true },
+        slidesPerView: 1,
+        spaceBetween: 20,
+        breakpoints: {
+          640: { slidesPerView: 1, spaceBetween: 20 },
+          768: { slidesPerView: 2, spaceBetween: 25 },
+          1024: { slidesPerView: 3, spaceBetween: 30 },
+        },
+        centeredSlides: false,
+        grabCursor: true,
+        slideToClickedSlide: true,
+      });
+
+      // Lightbox options
+      lightbox.option({
+        resizeDuration: 200,
+        wrapAround: true,
+      });
+    </script>
+  </body>
+</html>

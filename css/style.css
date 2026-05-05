@@ -1,0 +1,224 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #fef9f2;
+  color: #2d2f36;
+  overflow-x: hidden;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+/* navbar */
+.navbar {
+  background: white;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 20px;
+}
+.logo h2 {
+  font-size: 1.8rem;
+  color: #c4452c;
+}
+.logo span {
+  color: #f7b05e;
+}
+.logo p {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+}
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  font-weight: 500;
+  color: #333;
+  transition: 0.3s;
+}
+.nav-links a.active, .nav-links a:hover {
+  color: #c4452c;
+}
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #c4452c;
+  margin: 3px 0;
+  border-radius: 2px;
+}
+/* hero */
+.hero {
+  background: linear-gradient(135deg, #ffe6d5, #fff1e5);
+  padding: 5rem 0;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 3rem;
+}
+.hero h1 span {
+  color: #c4452c;
+}
+.btn-primary {
+  background: #c4452c;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+  display: inline-block;
+  margin: 8px;
+}
+.btn-primary:hover {
+  background: #a0331e;
+}
+.btn-secondary {
+  background: transparent;
+  border: 2px solid #c4452c;
+  color: #c4452c;
+  padding: 10px 26px;
+  border-radius: 40px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.intro-grid {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  padding: 4rem 0;
+}
+.highlights span {
+  display: inline-block;
+  background: #ffe3cf;
+  margin: 5px;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+}
+.price-cards, .facilities-grid, .gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin: 3rem 0;
+}
+.price-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 24px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  transition: 0.2s;
+}
+.price-card.featured {
+  border-top: 4px solid #f7b05e;
+}
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin: 2rem 0;
+}
+.section-title span {
+  color: #c4452c;
+}
+.facility {
+  text-align: center;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 20px;
+}
+.facility i {
+  font-size: 2rem;
+  color: #c4452c;
+}
+.gallery-grid a img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+.review-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 20px;
+  text-align: center;
+  margin: 20px;
+}
+.contact-wrapper {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.contact-info, .contact-form {
+  flex: 1;
+  background: white;
+  padding: 2rem;
+  border-radius: 24px;
+}
+.contact-form input, select, textarea {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 30px;
+  border: 1px solid #ddd;
+}
+footer {
+  background: #2d2f36;
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  margin-top: 4rem;
+}
+/* Rooms page */
+.room-card-full {
+  display: flex;
+  gap: 2rem;
+  background: white;
+  margin-bottom: 2rem;
+  border-radius: 24px;
+  overflow: hidden;
+  flex-wrap: wrap;
+}
+.room-card-full img {
+  width: 300px;
+  object-fit: cover;
+}
+@media(max-width: 800px){
+  .nav-links {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .intro-grid, .contact-wrapper {
+    flex-direction: column;
+  }
+  .room-card-full {
+    flex-direction: column;
+  }
+  .room-card-full img {
+    width: 100%;
+  }
+}
+.form-message {
+  color: green;
+  margin-top: 10px;
+}
